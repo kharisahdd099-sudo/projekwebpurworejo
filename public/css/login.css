@@ -1,0 +1,591 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #f1f4f8;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================================
+   CONTAINER UTAMA
+========================================================= */
+
+.login-container {
+    width: 92%;
+    max-width: 1010px;
+    min-height: 620px;
+
+    display: flex;
+
+    background: #ffffff;
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   PANEL KIRI
+========================================================= */
+
+.left-panel {
+    width: 58%;
+
+    position: relative;
+
+    background-image:
+        linear-gradient(
+            rgba(75, 12, 100, 0.15),
+            rgba(83, 0, 96, 0.82)
+        ),
+        url("/images/tugu.png");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 45px 45px 50px;
+}
+
+
+/* LOGO KIRI */
+
+.left-logo {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+
+/* TEKS KIRI */
+
+.left-content {
+    color: #ffffff;
+}
+
+.left-content h1 {
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 700;
+
+    max-width: 450px;
+
+    margin-bottom: 12px;
+}
+
+.left-content p {
+    font-size: 12px;
+    line-height: 1.6;
+
+    max-width: 440px;
+
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* =========================================================
+   PANEL KANAN
+========================================================= */
+
+.right-panel {
+    width: 42%;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 45px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 330px;
+}
+
+
+/* =========================================================
+   LOGO LOGIN
+========================================================= */
+
+.login-logo {
+    width: 180px;
+    height: auto;
+
+    display: block;
+
+    margin: 0 auto 7px;
+
+    /* naik sedikit */
+    transform: translateY(-25px);
+}
+
+
+/* =========================================================
+   JUDUL LOGIN
+========================================================= */
+
+.login-title {
+    text-align: center;
+
+    color: #74309a;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 4px;
+}
+
+.login-description {
+    text-align: center;
+
+    font-size: 8px;
+
+    color: #999999;
+
+    line-height: 1.5;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   ROLE SELECTOR
+========================================================= */
+
+.role-selector {
+    display: flex;
+
+    background: #f0f3f7;
+
+    border-radius: 6px;
+
+    padding: 3px;
+
+    margin-bottom: 16px;
+}
+
+.role-button {
+    width: 50%;
+
+    border: none;
+    background: transparent;
+
+    padding: 7px 4px;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    /* DIUBAH MENJADI 14px */
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #666666;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.role-button:hover {
+    color: #74309a;
+}
+
+.role-button.active {
+    background: #ffffff;
+
+    color: #74309a;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+
+/* LABEL USERNAME & PASSWORD */
+
+.form-label {
+    display: block;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    /* DIUBAH MENJADI 14px */
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #555555;
+
+    margin-bottom: 5px;
+
+    letter-spacing: 0.1px;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+
+    left: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #b2b2b2;
+
+    font-size: 11px;
+
+    pointer-events: none;
+}
+
+.form-input {
+    width: 100%;
+
+    height: 36px;
+
+    border: 1px solid #dce1e7;
+
+    border-radius: 5px;
+
+    padding: 0 35px;
+
+    outline: none;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    font-size: 10px;
+
+    color: #333333;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+    color: #aaaaaa;
+}
+
+.form-input:focus {
+    border-color: #74309a;
+
+    box-shadow:
+        0 0 0 2px rgba(116, 48, 154, 0.08);
+}
+
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.password-toggle {
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #aaaaaa;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    padding: 2px;
+}
+
+.password-toggle:hover {
+    color: #74309a;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-message {
+    color: #dc3545;
+
+    font-size: 8px;
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   LOGIN OPTIONS
+========================================================= */
+
+.login-options {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 7px 0 18px;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    font-size: 14px;
+}
+
+
+/* INGAT PERANGKAT */
+
+.remember {
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    color: #777777;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    /* DIUBAH MENJADI 14px */
+    font-size: 14px;
+
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+.remember input {
+    accent-color: #74309a;
+
+    cursor: pointer;
+}
+
+
+/* LUPA SANDI */
+
+.forgot-password {
+    color: #74309a;
+
+    text-decoration: none;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    /* DIUBAH MENJADI 14px */
+    font-size: 14px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+    color: #5c237c;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   BUTTON MASUK
+========================================================= */
+
+.login-button {
+    width: 100%;
+
+    height: 36px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #ff5b08;
+
+    color: #ffffff;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-button:hover {
+    background: #e94f00;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 4px 10px rgba(255, 91, 8, 0.2);
+}
+
+.login-button:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   REGISTER
+========================================================= */
+
+.register-text {
+    text-align: center;
+
+    font-size: 8px;
+
+    color: #888888;
+
+    margin-top: 18px;
+}
+
+.register-text a {
+    color: #74309a;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .login-container {
+        width: 94%;
+
+        min-height: auto;
+    }
+
+    .left-panel {
+        width: 50%;
+    }
+
+    .right-panel {
+        width: 50%;
+
+        padding: 30px;
+    }
+
+    .left-content h1 {
+        font-size: 22px;
+    }
+
+    /*
+       Ukuran font tetap 14px
+       untuk bagian yang sudah ditentukan
+    */
+
+    .role-button {
+        font-size: 14px;
+    }
+
+    .form-label {
+        font-size: 14px;
+    }
+
+    .remember {
+        font-size: 14px;
+    }
+
+    .forgot-password {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE HP
+========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 0;
+    }
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        width: 100%;
+
+        min-height: 300px;
+    }
+
+    .right-panel {
+        width: 100%;
+    }
+
+    .left-content h1 {
+        font-size: 21px;
+    }
+
+    .role-button {
+        font-size: 14px;
+    }
+
+    .form-label {
+        font-size: 14px;
+    }
+
+    .remember {
+        font-size: 14px;
+    }
+
+    .forgot-password {
+        font-size: 14px;
+    }
+}

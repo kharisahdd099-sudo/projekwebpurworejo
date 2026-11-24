@@ -1,0 +1,93 @@
+css
+/* =========================
+   ICON 3D DASHBOARD
+========================= */
+
+.btn-icon-3d {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 13px;
+
+    cursor: pointer;
+    position: relative;
+    top: 0;
+
+    transition: all 0.2s ease;
+
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.18),
+        0 6px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Ungu - Detail */
+.btn-detail-3d {
+    background: linear-gradient(
+        145deg,
+        #c084fc,
+        #9333ea
+    );
+
+    box-shadow:
+        0 4px 0 #6b21a8,
+        0 6px 10px rgba(147, 51, 234, 0.25);
+}
+
+/* Biru - Edit */
+.btn-edit-3d {
+    background: linear-gradient(
+        145deg,
+        #38bdf8,
+        #0284c7
+    );
+
+    box-shadow:
+        0 4px 0 #075985,
+        0 6px 10px rgba(2, 132, 199, 0.25);
+}
+
+/* Abu-abu - Hapus */
+.btn-delete-3d {
+    background: linear-gradient(
+        145deg,
+        #e2e8f0,
+        #94a3b8
+    );
+
+    color: #334155;
+
+    box-shadow:
+        0 4px 0 #64748b,
+        0 6px 10px rgba(100, 116, 139, 0.2);
+}
+
+/* Efek ketika diarahkan mouse */
+.btn-icon-3d:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+/* Efek saat ditekan */
+.btn-icon-3d:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* Jarak antarikon */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Ukuran ikon */
+.btn-icon-3d i {
+    font-size: 13px;
+    pointer-events: none;
+}
