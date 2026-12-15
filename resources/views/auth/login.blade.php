@@ -15,7 +15,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -27,7 +29,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #f2f4f7;
+            background: #f3f6f9;
             padding: 20px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
@@ -42,10 +44,10 @@
             min-height: 650px;
             display: grid;
             grid-template-columns: 1.2fr 0.95fr;
-            background: white;
+            background: #ffffff;
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         }
 
         /* =========================
@@ -56,8 +58,10 @@
             min-height: 650px;
             background-image:
                 linear-gradient(
-                    rgba(75, 12, 91, 0.55),
-                    rgba(88, 16, 103, 0.88)
+                    180deg,
+                    rgba(126, 34, 206, 0.14) 0%,
+                    rgba(107, 33, 168, 0.45) 60%,
+                    rgba(88, 28, 135, 0.85) 100%
                 ),
                 url('{{ asset("images/tugu.png") }}');
             background-size: cover;
@@ -65,17 +69,17 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 55px 50px 50px;
+            padding: 45px 45px 45px;
         }
 
         .logo-left {
-            width: 220px;
+            width: 210px;
             height: auto;
             object-fit: contain;
         }
 
         .left-content {
-            color: white;
+            color: #ffffff;
             max-width: 480px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
@@ -90,7 +94,7 @@
         .left-content p {
             font-size: 14px;
             line-height: 1.7;
-            color: rgba(255, 255, 255, 0.95);
+            color: rgba(255, 255, 255, 0.96);
             font-weight: 400;
         }
 
@@ -99,7 +103,7 @@
         ========================== */
         .right-panel {
             background: #ffffff;
-            padding: 45px 45px;
+            padding: 42px 45px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -115,14 +119,14 @@
             text-align: center;
             font-size: 24px;
             font-weight: 700;
-            color: #73158d;
+            color: #7e22ce;
             margin-bottom: 4px;
         }
 
         .subtitle {
             text-align: center;
             font-size: 12.5px;
-            color: #555555;
+            color: #64748b;
             line-height: 1.5;
             margin-bottom: 24px;
         }
@@ -136,10 +140,10 @@
 
         .form-label {
             display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #333333;
-            letter-spacing: 0.3px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: 0.4px;
             margin-bottom: 6px;
         }
 
@@ -149,35 +153,38 @@
 
         .input-icon {
             position: absolute;
-            left: 13px;
+            left: 14px;
             top: 50%;
             transform: translateY(-50%);
             font-size: 14px;
-            color: #777777;
+            color: #64748b;
+            pointer-events: none;
         }
 
         .form-input {
             width: 100%;
             height: 44px;
-            border: 1.5px solid #d5dbe2;
-            border-radius: 7px;
+            background: #eef2ff;
+            border: 1.5px solid #dbe4ff;
+            border-radius: 8px;
             outline: none;
-            padding: 0 40px;
+            padding: 0 42px;
             font-family: 'Poppins', sans-serif;
             font-size: 13.5px;
             font-weight: 500;
-            color: #222222;
-            transition: all 0.3s ease;
+            color: #1e293b;
+            transition: all 0.25s ease;
         }
 
         .form-input::placeholder {
-            color: #999999;
+            color: #94a3b8;
             font-weight: 400;
         }
 
         .form-input:focus {
-            border-color: #8d2aa5;
-            box-shadow: 0 0 0 3px rgba(141, 42, 165, 0.1);
+            background: #ffffff;
+            border-color: #7e22ce;
+            box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.12);
         }
 
         /* =========================
@@ -190,13 +197,14 @@
             transform: translateY(-50%);
             border: none;
             background: transparent;
-            color: #777777;
+            color: #64748b;
             cursor: pointer;
             font-size: 14px;
+            padding: 4px;
         }
 
         .password-toggle:hover {
-            color: #73158d;
+            color: #7e22ce;
         }
 
         /* =========================
@@ -206,25 +214,25 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         #captchaCanvas {
-            border: 1.5px solid #d5dbe2;
-            border-radius: 7px;
-            background: #f8f9fa;
+            border: 1.5px solid #dbe4ff;
+            border-radius: 8px;
+            background: #eef2ff;
             height: 44px;
-            width: 160px;
+            width: 155px;
             flex-shrink: 0;
         }
 
         .btn-refresh-captcha {
             height: 44px;
             width: 44px;
-            border: 1.5px solid #d5dbe2;
-            border-radius: 7px;
-            background: #f8f9fa;
-            color: #73158d;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1e293b;
             cursor: pointer;
             font-size: 15px;
             display: flex;
@@ -235,18 +243,21 @@
         }
 
         .btn-refresh-captcha:hover {
-            background: #f3e5f5;
-            border-color: #8d2aa5;
+            background: #f3e8ff;
+            border-color: #7e22ce;
+            color: #7e22ce;
         }
 
         .captcha-input {
+            background: #ffffff;
+            border-color: #e2e8f0;
             padding: 0 14px;
-            letter-spacing: 2px;
-            font-weight: 600;
+            letter-spacing: 1.5px;
+            font-weight: 500;
         }
 
         .captcha-error-msg {
-            color: #c62828;
+            color: #dc2626;
             font-size: 11.5px;
             margin-top: 5px;
             display: none;
@@ -260,7 +271,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 4px;
+            margin-top: 6px;
             margin-bottom: 20px;
             font-size: 12.5px;
         }
@@ -268,15 +279,15 @@
         .remember {
             display: flex;
             align-items: center;
-            gap: 7px;
-            color: #444444;
+            gap: 8px;
+            color: #334155;
             cursor: pointer;
         }
 
         .remember input {
             width: 15px;
             height: 15px;
-            accent-color: #73158d;
+            accent-color: #7e22ce;
             cursor: pointer;
         }
 
@@ -288,25 +299,25 @@
             height: 45px;
             border: none;
             border-radius: 8px;
-            background: #f45b00;
-            color: white;
+            background: #ff5500;
+            color: #ffffff;
             font-family: 'Poppins', sans-serif;
             font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
             cursor: pointer;
             position: relative;
             overflow: hidden;
             transition:
-                background 0.35s ease,
-                transform 0.25s ease,
-                box-shadow 0.35s ease;
+                background 0.3s ease,
+                transform 0.2s ease,
+                box-shadow 0.3s ease;
         }
 
         .btn-login:hover {
-            background: #7b1fa2;
-            transform: translateY(-2px);
-            box-shadow: 0 7px 18px rgba(123, 31, 162, 0.30);
+            background: #7e22ce;
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(126, 34, 206, 0.28);
         }
 
         .btn-login::before {
@@ -335,9 +346,9 @@
         ========================== */
         .alert {
             padding: 12px;
-            border-radius: 7px;
-            background: #fff0f0;
-            color: #c62828;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #dc2626;
             font-size: 12.5px;
             font-weight: 500;
             margin-bottom: 16px;
@@ -354,18 +365,18 @@
             text-align: center;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
-            color: #555555;
+            color: #64748b;
         }
 
         .register-link a {
-            color: #f45b00;
+            color: #ff5500;
             font-weight: 600;
             text-decoration: none;
             margin-left: 4px;
         }
 
         .register-link a:hover {
-            color: #73158d;
+            color: #7e22ce;
             text-decoration: underline;
         }
 
@@ -434,7 +445,7 @@
         >
 
         <h2 class="title">
-            Dashboard e-Government
+            Dashboard Admin e-Government
         </h2>
 
         <p class="subtitle">
@@ -456,7 +467,7 @@
 
         @if(session('success'))
             <div class="alert alert-success"
-                style="background:#e8f5e9;color:#2e7d32;padding:12px;border-radius:7px;margin-bottom:16px;font-size:12.5px;font-weight:500;text-align:center;">
+                style="background:#ecfdf5;color:#15803d;padding:12px;border-radius:8px;margin-bottom:16px;font-size:12.5px;font-weight:500;text-align:center;">
                 {{ session('success') }}
             </div>
         @endif
@@ -511,7 +522,7 @@
             <div class="form-group">
                 <label class="form-label">KODE KEAMANAN (CAPTCHA)</label>
                 <div class="captcha-box">
-                    <canvas id="captchaCanvas" width="160" height="44"></canvas>
+                    <canvas id="captchaCanvas" width="155" height="44"></canvas>
                     <button type="button" class="btn-refresh-captcha" onclick="generateCaptcha()" title="Muat ulang kode">
                         <i class="fa-solid fa-arrows-rotate"></i>
                     </button>
@@ -560,18 +571,18 @@
     function generateCaptcha() {
         const canvas = document.getElementById('captchaCanvas');
         const ctx = canvas.getContext('2d');
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // Tanpa I, O, 0, 1 agar tidak membingungkan
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         currentCaptcha = '';
 
-        // Bersihkan & beri warna latar
+        // Bersihkan & beri warna latar lembut
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#f4eef7';
+        ctx.fillStyle = '#eef2ff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Tambahkan garis acak sebagai pengacak (noise)
-        for (let i = 0; i < 6; i++) {
-            ctx.strokeStyle = i % 2 === 0 ? 'rgba(115, 21, 141, 0.25)' : 'rgba(244, 91, 0, 0.25)';
-            ctx.lineWidth = 1.5;
+        // Tambahkan garis acak tipis seperti pada referensi
+        for (let i = 0; i < 4; i++) {
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(126, 34, 206, 0.30)' : 'rgba(168, 85, 247, 0.25)';
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
             ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
             ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
@@ -579,7 +590,7 @@
         }
 
         // Gambar 5 karakter acak
-        ctx.font = 'bold 22px Poppins, sans-serif';
+        ctx.font = 'bold 21px Poppins, sans-serif';
         ctx.textBaseline = 'middle';
 
         for (let i = 0; i < 5; i++) {
@@ -587,18 +598,17 @@
             currentCaptcha += char;
 
             ctx.save();
-            const x = 22 + i * 27;
-            const y = 23 + (Math.random() * 6 - 3);
-            const angle = (Math.random() * 0.4) - 0.2;
+            const x = 20 + i * 26;
+            const y = 22 + (Math.random() * 5 - 2.5);
+            const angle = (Math.random() * 0.35) - 0.175;
 
             ctx.translate(x, y);
             ctx.rotate(angle);
-            ctx.fillStyle = i % 2 === 0 ? '#73158d' : '#333333';
+            ctx.fillStyle = i % 2 === 0 ? '#7e22ce' : '#1e293b';
             ctx.fillText(char, 0, 0);
             ctx.restore();
         }
 
-        // Sembunyikan pesan error & kosongkan input saat refresh
         document.getElementById('captchaError').style.display = 'none';
         document.getElementById('captchaInput').value = '';
     }
@@ -609,9 +619,9 @@
         const errorMsg = document.getElementById('captchaError');
 
         if (userInput !== currentCaptcha) {
-            e.preventDefault(); // Batalkan pengiriman form
+            e.preventDefault();
             errorMsg.style.display = 'block';
-            generateCaptcha(); // Buat kode baru agar tidak di-brute force
+            generateCaptcha();
             document.getElementById('captchaInput').focus();
         }
     });

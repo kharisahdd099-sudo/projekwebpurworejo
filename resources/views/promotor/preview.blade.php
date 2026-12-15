@@ -94,8 +94,8 @@
         .nav-tab-item {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 8px 14px;
+            gap: 8px;
+            padding: 7px 14px;
             color: #ffffff;
             font-size: 12px;
             font-weight: 500;
@@ -114,6 +114,21 @@
             background-color: #2e6da4;
             font-weight: 600;
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Logo Menu Ukuran Besar & Tanpa Background Kotak/Lingkaran */
+        .menu-logo-img {
+            height: 28px;
+            width: auto;
+            max-width: 34px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 0;
+            border: none;
+            padding: 0;
+            box-shadow: none;
+            flex-shrink: 0;
+            filter: none;
         }
 
         /* Banner Judul Bagian (Section Header Bar) */
@@ -279,7 +294,7 @@
             {
                 id: 'keuangan',
                 label: 'DATA KEUANGAN DAERAH',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#1976d2"/><path d="M12 6v12M9 9.5C9 8.1 10.3 7 12 7s3 1.1 3 2.5S13.7 12 12 12s-3 1.1-3 2.5S10.3 17 12 17s3-1.1 3-2.5" stroke="#ffd54f" stroke-width="2" stroke-linecap="round"/></svg>`,
+                logoImg: "{{ asset('images/Datakeuangandaerah.jpg') }}",
                 cards: [
                     {
                         title: 'Total Surat Pertanggung Jawaban (SPJ)',
@@ -550,7 +565,7 @@
             {
                 id: 'statistik',
                 label: 'STATISTIK',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#00897b"/><rect x="6" y="12" width="2.5" height="6" fill="#fff"/><rect x="10.75" y="8" width="2.5" height="10" fill="#ffd54f"/><rect x="15.5" y="5" width="2.5" height="13" fill="#fff"/></svg>`,
+                logoImg: "{{ asset('images/satudata.png') }}",
                 cards: [
                     {
                         title: 'Statistik Sektoral Kabupaten Purworejo (SatuData)',
@@ -593,7 +608,7 @@
             {
                 id: 'barang_jasa',
                 label: 'DATA BARANG DAN JASA',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f57c00"/><path d="M12 5L19 9v6l-7 4-7-4V9l7-4z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13v6M12 13l7-4M12 13L5 9" stroke="#fff" stroke-width="1.5"/></svg>`,
+                logoImg: "{{ asset('images/LPSE.jpg') }}",
                 cards: [
                     {
                         title: 'Rekapitulasi Paket Pengadaan Barang dan Jasa (SIRUP)',
@@ -636,7 +651,7 @@
             {
                 id: 'pengaduan',
                 label: 'PENGADUAN',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0288d1"/><path d="M7 9h10M7 13h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M8 17l-2 2v-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                logoImg: "{{ asset('images/Pengaduan.jpg') }}",
                 cards: [
                     {
                         title: 'Total Laporan Pengaduan Masyarakat Masuk (PORJO / SP4N LAPOR!)',
@@ -667,7 +682,7 @@
             {
                 id: 'perijinan',
                 label: 'DATA LAYANAN PERIJINAN',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#d32f2f"/><path d="M8 6h6l4 4v8a1 1 0 01-1 1H8a1 1 0 01-1-1V7a1 1 0 011-1z" stroke="#fff" stroke-width="1.8"/><path d="M10 14l2 2 4-4" stroke="#ffd54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                logoImg: "{{ asset('images/Si Ida.jpg') }}",
                 cards: [
                     {
                         title: 'Total Penerbitan Perizinan Berusaha dan Non-Berusaha',
@@ -698,7 +713,7 @@
             {
                 id: 'surat_elektronik',
                 label: 'SURAT ELEKTRONIK',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0097a7"/><rect x="6" y="8" width="12" height="8" rx="1.5" stroke="#fff" stroke-width="1.8"/><path d="M6.5 8.5L12 12.5l5.5-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+                logoImg: "{{ asset('images/suratelektronik.png') }}",
                 cards: [
                     {
                         title: 'Statistik Penggunaan Tata Naskah Dinas Elektronik (SRIKANDI)',
@@ -729,7 +744,7 @@
             {
                 id: 'jdih',
                 label: 'JDIH',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#5e35b1"/><path d="M12 6v12M8 18h8M7 9h10M7 9l-2 4h4l-2-4zm10 0l-2 4h4l-2-4z" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                logoImg: "{{ asset('images/JDIHN.jpg') }}",
                 cards: [
                     {
                         title: 'Koleksi Produk Hukum Daerah (Perda, Perbup, Keputusan Bupati)',
@@ -760,7 +775,7 @@
             {
                 id: 'kepegawaian',
                 label: 'KEPEGAWAIAN',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#1e88e5"/><circle cx="12" cy="9" r="3" fill="#fff"/><path d="M7 17.5c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+                logoImg: "{{ asset('images/SIMPEG.jpg') }}",
                 cards: [
                     {
                         title: 'Rekapitulasi Jumlah Aparatur Sipil Negara (PNS dan PPPK)',
@@ -791,7 +806,7 @@
             {
                 id: 'layanan_kependudukan',
                 label: 'Layanan Kependudukan',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#00838f"/><rect x="5" y="7" width="14" height="10" rx="1.5" stroke="#fff" stroke-width="1.7"/><circle cx="9.5" cy="11.5" r="1.5" fill="#ffd54f"/><path d="M13 10.5h4M13 13h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+                logoImg: "{{ asset('images/DISDUKCAPIL.jpg') }}",
                 cards: [
                     {
                         title: 'Cakupan Kepemilikan KTP Elektronik, Kartu Keluarga, dan KIA',
@@ -834,7 +849,7 @@
             {
                 id: 'ppdb_online',
                 label: 'PPDB Online',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2e7d32"/><path d="M12 6L4 10l8 4 8-4-8-4z" fill="#fff"/><path d="M7 12v4c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4" stroke="#ffd54f" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+                logoImg: "{{ asset('images/PPDB.jpg') }}",
                 cards: [
                     {
                         title: 'Rekapitulasi Pendaftaran dan Daya Tampung PPDB Online Jenjang SMP',
@@ -877,7 +892,7 @@
             {
                 id: 'harga_komoditas',
                 label: 'Harga Komoditas',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ef6c00"/><path d="M6 15l4-4 3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8" r="1.5" fill="#ffd54f"/></svg>`,
+                logoImg: "{{ asset('images/SiHati.jpg') }}",
                 cards: [
                     {
                         title: 'Pemantauan Harga Rata-Rata Bahan Pokok Strategis di Pasar Rakyat',
@@ -920,7 +935,7 @@
             {
                 id: 'realisasi_anggaran',
                 label: 'Realisasi Anggaran',
-                svgIcon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#1565c0"/><path d="M12 6v6l4 2" stroke="#ffd54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="6" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 2"/></svg>`,
+                logoImg: "{{ asset('images/realisasi-anggaran.jpg') }}",
                 cards: [
                     {
                         title: 'Realisasi Pendapatan dan Belanja Daerah (APBD) Kabupaten Purworejo',
@@ -969,6 +984,52 @@
         );
         let activeCategoryId = matchedCategory ? matchedCategory.id : 'keuangan';
 
+        // Cache hasil gambar transparan agar tidak diproses berulang
+        const transparentLogoCache = {};
+
+        // Menghapus piksel latar putih secara otomatis menggunakan Canvas
+        function processTransparentLogo(imgEl, srcUrl) {
+            if (!srcUrl || !imgEl) return;
+
+            if (transparentLogoCache[srcUrl]) {
+                imgEl.src = transparentLogoCache[srcUrl];
+                return;
+            }
+
+            const tempImg = new Image();
+            tempImg.crossOrigin = 'anonymous';
+            tempImg.onload = function () {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = tempImg.naturalWidth || tempImg.width;
+                    canvas.height = tempImg.naturalHeight || tempImg.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(tempImg, 0, 0);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+                    const threshold = 238;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        if (r >= threshold && g >= threshold && b >= threshold) {
+                            data[i + 3] = 0;
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    const transparentDataUrl = canvas.toDataURL('image/png');
+                    transparentLogoCache[srcUrl] = transparentDataUrl;
+                    imgEl.src = transparentDataUrl;
+                } catch (err) {
+                    // Biarkan src asli tetap tampil jika canvas diblokir
+                }
+            };
+            tempImg.src = srcUrl;
+        }
+
         // Render Menu Tab Horizontal (12 Menu Sesuai Urutan)
         function renderMenuTabs() {
             const container = document.getElementById('menuScrollContainer');
@@ -988,13 +1049,17 @@
                     }
                 };
 
-                tabEl.innerHTML = `
-                    <span class="inline-flex items-center justify-center w-4 h-4 shrink-0">
-                        ${item.svgIcon}
-                    </span>
-                    <span>${item.label}</span>
-                `;
+                const imgEl = document.createElement('img');
+                imgEl.src = item.logoImg;
+                imgEl.alt = item.label;
+                imgEl.className = 'menu-logo-img';
+                processTransparentLogo(imgEl, item.logoImg);
 
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = item.label;
+
+                tabEl.appendChild(imgEl);
+                tabEl.appendChild(labelSpan);
                 container.appendChild(tabEl);
             });
         }

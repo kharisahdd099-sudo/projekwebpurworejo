@@ -1465,4 +1465,135 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+
+<script src="/js/exceljs.min.js"></script>
+<script>
+(function () {
+    async function runXlsxExport(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+
+        if (typeof ExcelJS === "undefined") {
+            alert("ExcelJS belum termuat. Tekan Ctrl+F5 dan pastikan /js/exceljs.min.js ada.");
+            return;
+        }
+
+        const tableEl = document.querySelector("table");
+        if (!tableEl) {
+            alert("Tabel tidak ditemukan.");
+            return;
+        }
+
+        const ths = Array.from(tableEl.querySelectorAll("thead tr th"));
+        const skipIdx = new Set();
+        ths.forEach((th, i) => {
+            const txt = (th.innerText || "").replace(/\s+/g, " ").trim().toLowerCase();
+            if (!txt || txt === "aksi" || txt === "action" || txt === "opsi") {
+                skipIdx.add(i);
+            }
+        });
+
+        const rawHeaders = ths
+            .map((th, i) => ({ i, txt: (th.innerText || "").replace(/\s+/g, " ").trim() }))
+            .filter(item => !skipIdx.has(item.i))
+            .map((item, idx) => item.txt || ("Kolom " + (idx + 1)));
+
+        const seen = new Map();
+        const headers = rawHeaders.map((h, idx) => {
+            const base = h || ("Kolom " + (idx + 1));
+            const count = seen.get(base) || 0;
+            seen.set(base, count + 1);
+            return count === 0 ? base : base + " (" + (count + 1) + ")";
+        });
+
+        const rows = Array.from(tableEl.querySelectorAll("tbody tr"))
+            .filter(tr => {
+                const st = window.getComputedStyle(tr);
+                if (st.display === "none" || st.visibility === "hidden" || tr.style.display === "none") return false;
+                const tds = tr.querySelectorAll("td");
+                if (tds.length === 1 && tds[0].hasAttribute("colspan")) return false;
+                return tds.length > 0;
+            })
+            .map(tr => {
+                const tds = Array.from(tr.querySelectorAll("td")).filter((_, i) => !skipIdx.has(i));
+                return headers.map((_, colIdx) => {
+                    const td = tds[colIdx];
+                    if (!td) return "";
+                    const val = (td.innerText || "").replace(/\s+/g, " ").trim();
+                    return /^\d+$/.test(val) ? Number(val) : val;
+                });
+            });
+
+        if (rows.length === 0) {
+            alert("Tidak ada data untuk diunduh.");
+            return;
+        }
+
+        try {
+            const wb = new ExcelJS.Workbook();
+            const ws = wb.addWorksheet("Data Promotor");
+
+            ws.addTable({
+                name: "TabelPromotor",
+                ref: "A1",
+                headerRow: true,
+                totalsRow: false,
+                style: {
+                    theme: "TableStyleMedium2",
+                    showFirstColumn: false,
+                    showLastColumn: false,
+                    showRowStripes: true,
+                    showColumnStripes: false
+                },
+                columns: headers.map(name => ({ name: name, filterButton: true })),
+                rows: rows
+            });
+
+            ws.columns.forEach(col => {
+                let maxW = 12;
+                col.eachCell({ includeEmpty: true }, cell => {
+                    const len = String(cell.value ?? "").length + 5;
+                    if (len > maxW) maxW = len;
+                });
+                col.width = Math.min(maxW, 45);
+            });
+
+            const buf = await wb.xlsx.writeBuffer();
+            const blob = new Blob([buf], {
+                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "data-promotor.xlsx";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (err) {
+            console.error("Gagal membuat file XLSX:", err);
+            alert("Gagal membuat file XLSX: " + err.message);
+        }
+    }
+
+    function hookButtons() {
+        window.downloadCSV = runXlsxExport;
+        window.unduhAdminCSV = runXlsxExport;
+        window.unduhPromotorCSV = runXlsxExport;
+        document.querySelectorAll(".btn-csv").forEach(btn => {
+            btn.removeAttribute("onclick");
+            btn.addEventListener("click", runXlsxExport, true);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hookButtons);
+    } else {
+        hookButtons();
+    }
+    window.addEventListener("load", hookButtons);
+})();
+</script>
 @endsection

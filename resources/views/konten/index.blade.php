@@ -141,6 +141,9 @@
                             $namaKonten = $item->nama_konten ?? $item->konten ?? '-';
                             $deskripsiKonten = $item->deskripsi ?? '-';
                             $statusKonten = $item->status ?? 'Aktif';
+                            $urlPromotor = filter_var(trim((string) $deskripsiKonten), FILTER_VALIDATE_URL)
+                                ? trim((string) $deskripsiKonten)
+                                : 'http://127.0.0.1:8001/dashboard';
                         @endphp
 
                         <tr>
@@ -156,8 +159,9 @@
                                     {{-- VIEW --}}
                                     <div class="custom-tooltip-wrapper" data-tooltip="View">
                                         <a
-                                            href="{{ route('konten.preview', $item->id) }}"
+                                            href="{{ $urlPromotor }}"
                                             target="_blank"
+                                            rel="noopener noreferrer"
                                             class="konten-btn btn-view"
                                             aria-label="View">
                                             <i class="fa-solid fa-eye"></i>

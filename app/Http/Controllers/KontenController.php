@@ -41,40 +41,17 @@ class KontenController extends Controller
 
     public function preview($id)
     {
-        $konten = Konten::with([
-            'datapengguna',
-            'kategori',
-            'subkategori'
-        ])->findOrFail($id);
+        $konten = Konten::findOrFail($id);
 
-        // Tambah jumlah kunjungan 
+        // Tambah jumlah kunjungan
         $konten->increment('hit');
 
-        // Ambil subkategori beserta daftar konten yang berada dalam KATEGORI yang sama (untuk Sidebar)
-        $sidebarSubkategoris = Subkategori::where('kategori_id', $konten->kategori_id)
-            ->orderBy('id', 'asc')
-            ->get()
-            ->map(function ($sub) {
-                $sub->daftar_konten = Konten::where('subkategori_id', $sub->id)
-                    ->where('status', 'Active')
-                    ->orderBy('order', 'asc')
-                    ->orderBy('id', 'asc')
-                    ->get();
-                return $sub;
-            });
+        $url = trim((string) ($konten->deskripsi ?? ''));
+        $targetUrl = filter_var($url, FILTER_VALIDATE_URL)
+            ? $url
+            : 'http://127.0.0.1:8001/dashboard';
 
-        // Ambil data detail / URL embed / endpoint dari tabel konten_datas milik konten ini
-        $kontendatas = DB::table('konten_datas')
-            ->where('konten_id', $konten->id)
-            ->where('status', 'Active')
-            ->orderBy('order', 'asc')
-            ->get();
-
-        return view('konten.preview', compact(
-            'konten',
-            'sidebarSubkategoris',
-            'kontendatas'
-        ));
+        return redirect()->away($targetUrl);
     }
 
     public function create()

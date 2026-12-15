@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -23,11 +22,14 @@
         :root {
             --sidebar-width: 230px;
             --sidebar-collapsed-width: 60px;
-            --sidebar-background: #063d47;
-            --sidebar-hover: #0b6875;
+            --sidebar-background: #005f92;
+            --sidebar-hover: #004b73;
+            --sidebar-active-bg: #003857;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
@@ -74,7 +76,7 @@
                         max-width 0.3s ease;
         }
 
-        /* LOGO */
+        /* LOGO DENGAN GRADASI PUTIH DI AREA ATAS */
         .sidebar-logo {
             height: 105px;
             width: 100%;
@@ -86,7 +88,13 @@
             padding: 8px;
             overflow: hidden;
 
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.94) 0%,
+                rgba(255, 255, 255, 0.78) 58%,
+                rgba(255, 255, 255, 0.14) 100%
+            );
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         .sidebar-logo img {
@@ -102,7 +110,7 @@
         /* JUDUL MENU */
         .menu-title {
             padding: 17px 14px 11px;
-            color: #c1d8dc;
+            color: #cdeaff;
             font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
@@ -128,7 +136,7 @@
             padding: 9px 10px;
             margin-bottom: 4px;
 
-            color: #f0f7f8;
+            color: #f4fbff;
             text-decoration: none;
 
             border-radius: 5px;
@@ -161,15 +169,17 @@
         }
 
         /* HOVER DAN AKTIF */
-        .sidebar-menu a:hover,
-        .sidebar-menu a.active {
+        .sidebar-menu a:hover {
             background: var(--sidebar-hover);
             color: #ffffff !important;
             font-weight: 700;
+            transform: translateX(2px);
         }
 
-        .sidebar-menu a:hover {
-            transform: translateX(2px);
+        .sidebar-menu a.active {
+            background: var(--sidebar-active-bg);
+            color: #ffffff !important;
+            font-weight: 700;
         }
 
         /* =====================================================
@@ -288,8 +298,8 @@
         }
 
         .menu-toggle:hover {
-            background: #edf5f6;
-            color: #0789b7;
+            background: #e3f2fa;
+            color: var(--sidebar-background);
         }
 
         /* =====================================================
@@ -349,8 +359,8 @@
             justify-content: center;
 
             border-radius: 50%;
-            background: #dce9eb;
-            color: #39717a;
+            background: #dbeefa;
+            color: var(--sidebar-background);
 
             font-size: 12px;
             font-weight: 700;
@@ -742,5 +752,6 @@
 
     @stack('scripts')
 
+<script src="{{ asset('js/modal-scroll-nav.js') }}"></script>
 </body>
 </html>

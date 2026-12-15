@@ -42,6 +42,21 @@ Route::post('/register', [RegisterController::class, 'register'])
 
 /*
 |--------------------------------------------------------------------------
+| PREVIEW KONTEN (LANGSUNG KE PROMOTOR TANPA LOGIN ADMIN LAGI)
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/konten/{konten}/preview', [KontenController::class, 'preview'])
+    ->whereNumber('konten')
+    ->name('konten.preview');
+
+Route::get('/admin/previewkonten/{id}', [KontenController::class, 'preview'])
+    ->whereNumber('id')
+    ->name('admin.previewkonten');
+
+
+/*
+|--------------------------------------------------------------------------
 | HALAMAN SETELAH LOGIN
 |--------------------------------------------------------------------------
 */
@@ -92,14 +107,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/konten', [KontenController::class, 'index'])
         ->name('konten.index');
 
-    Route::get('/konten/{konten}/preview', [KontenController::class, 'preview'])
-        ->whereNumber('konten')
-        ->name('konten.preview');
-
-    Route::get('/admin/previewkonten/{id}', [KontenController::class, 'preview'])
-        ->whereNumber('id')
-        ->name('admin.previewkonten');
-
     Route::get('/konten/{subkategori}', [KontenController::class, 'show'])
         ->whereNumber('subkategori')
         ->name('konten.show');
@@ -124,6 +131,14 @@ Route::middleware('auth')->group(function () {
     ])
         ->whereNumber('promotor')
         ->name('promotor.preview');
+
+    // PROXY FETCH API PROMOTOR
+    Route::get('/promotor/fetch-api/{detail}', [
+        PromotorController::class,
+        'fetchApi'
+    ])
+        ->whereNumber('detail')
+        ->name('promotor.fetch_api');
 
     // DETAIL PROMOTOR
     Route::get('/promotor/{promotor}', [

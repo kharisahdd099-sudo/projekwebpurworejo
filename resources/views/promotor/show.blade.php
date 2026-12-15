@@ -23,7 +23,7 @@
             transition: all 0.25s ease-in-out;
         }
         .sidebar-collapsed #sidebar {
-            margin-left: -240px;
+            margin-left: -245px;
         }
 
         /* Custom Table Styling */
@@ -223,25 +223,26 @@
 
     <div class="flex min-h-screen" id="app-wrapper">
         <!-- LEFT SIDEBAR -->
-        <aside id="sidebar" class="w-[245px] shrink-0 bg-[#053f4b] text-white flex flex-col select-none z-30">
+        <aside id="sidebar" class="w-[245px] shrink-0 bg-[#026597] text-white flex flex-col select-none z-30">
             <!-- Brand / Logo Area -->
-            <div class="px-4 py-3.5 border-b border-white/10 flex items-center justify-center">
-                <a href="{{ url('/promotor') }}" class="block w-full">
-                    <img src="{{ asset('images/logo.png') }}" alt="Purworejo Smart City" class="w-full max-h-[60px] object-contain mx-auto">
+            <div class="px-2.5 py-2 border-b border-white/15 flex items-center justify-center"
+                 style="background: linear-gradient(180deg, #f3f7fa 0%, #c6dfee 65%, #3d8bb8 100%);">
+                <a href="{{ url('/promotor') }}" class="flex items-center justify-center w-full">
+                    <img src="{{ asset('images/logo.png') }}" alt="Purworejo Smart City" class="h-[64px] w-auto max-w-full object-contain mx-auto">
                 </a>
             </div>
 
             <!-- Section Label -->
-            <div class="px-5 pt-5 pb-3 text-[12px] font-bold uppercase tracking-wider text-[#b8d4da]">
+            <div class="px-5 pt-5 pb-3 text-[12px] font-bold uppercase tracking-wider text-white/95">
                 MENU
             </div>
 
             <!-- Navigation Menu -->
-            <nav class="flex-1 px-2.5 text-[14px] font-medium">
+            <nav class="flex-1 px-3 text-[13.5px] font-medium">
                 <ul class="space-y-1.5">
                     <li>
                         <a href="{{ url('/pengguna') }}"
-                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[6px] transition-colors {{ request()->is('pengguna*') ? 'bg-[#116979] text-white font-semibold shadow-sm' : 'text-[#e8f1f3] hover:bg-white/10 hover:text-white' }}">
+                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[5px] transition-colors {{ request()->is('pengguna*') ? 'bg-[#014366] text-white font-semibold shadow-xs' : 'text-white/95 hover:bg-[#01527c] hover:text-white' }}">
                             <span class="w-5 h-5 flex items-center justify-center shrink-0">
                                 <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24">
                                     <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
@@ -253,7 +254,7 @@
 
                     <li>
                         <a href="{{ url('/kategori') }}"
-                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[6px] transition-colors {{ request()->is('kategori*') ? 'bg-[#116979] text-white font-semibold shadow-sm' : 'text-[#e8f1f3] hover:bg-white/10 hover:text-white' }}">
+                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[5px] transition-colors {{ request()->is('kategori*') ? 'bg-[#014366] text-white font-semibold shadow-xs' : 'text-white/95 hover:bg-[#01527c] hover:text-white' }}">
                             <span class="w-5 h-5 flex items-center justify-center shrink-0">
                                 <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24">
                                     <path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/>
@@ -265,7 +266,7 @@
 
                     <li>
                         <a href="{{ url('/subkategori') }}"
-                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[6px] transition-colors {{ request()->is('subkategori*') ? 'bg-[#116979] text-white font-semibold shadow-sm' : 'text-[#e8f1f3] hover:bg-white/10 hover:text-white' }}">
+                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[5px] transition-colors {{ request()->is('subkategori*') ? 'bg-[#014366] text-white font-semibold shadow-xs' : 'text-white/95 hover:bg-[#01527c] hover:text-white' }}">
                             <span class="w-5 h-5 flex items-center justify-center shrink-0">
                                 <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24">
                                     <path d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"/>
@@ -277,7 +278,7 @@
 
                     <li>
                         <a href="{{ url('/konten') }}"
-                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[6px] transition-colors {{ request()->is('konten*') ? 'bg-[#116979] text-white font-semibold shadow-sm' : 'text-[#e8f1f3] hover:bg-white/10 hover:text-white' }}">
+                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[5px] transition-colors {{ request()->is('konten*') ? 'bg-[#014366] text-white font-semibold shadow-xs' : 'text-white/95 hover:bg-[#01527c] hover:text-white' }}">
                             <span class="w-5 h-5 flex items-center justify-center shrink-0">
                                 <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24">
                                     <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
@@ -289,7 +290,7 @@
 
                     <li>
                         <a href="{{ url('/promotor') }}"
-                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[6px] bg-[#116979] text-white font-semibold shadow-sm transition-colors">
+                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[5px] bg-[#014366] text-white font-semibold shadow-xs transition-colors">
                             <span class="w-5 h-5 flex items-center justify-center shrink-0">
                                 <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24">
                                     <path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1l5 3V6L5 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/>
@@ -301,7 +302,7 @@
 
                     <li>
                         <a href="{{ url('/admin') }}"
-                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[6px] transition-colors {{ request()->is('admin*') ? 'bg-[#116979] text-white font-semibold shadow-sm' : 'text-[#e8f1f3] hover:bg-white/10 hover:text-white' }}">
+                        class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-[5px] transition-colors {{ request()->is('admin*') ? 'bg-[#014366] text-white font-semibold shadow-xs' : 'text-white/95 hover:bg-[#01527c] hover:text-white' }}">
                             <span class="w-5 h-5 flex items-center justify-center shrink-0">
                                 <svg class="w-[19px] h-[19px] fill-current" viewBox="0 0 24 24">
                                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h9.5c-.32-.61-.5-1.31-.5-2.05 0-1.65.87-3.09 2.18-3.91-.99-.03-2.1-.04-3.18-.04zm7.5-1.5L16 14v3c0 2.21 1.49 4.27 3.5 4.77 2.01-.5 3.5-2.56 3.5-4.77v-3l-3.5-1.5z"/>
@@ -997,5 +998,258 @@
 
         renderTable();
     </script>
+
+<style id="promotor-plus-no-style">
+    .promotor-plus-icon {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: #2c6ea5;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+        box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 2.5px #c7d2de;
+        flex-shrink: 0;
+    }
+    .promotor-no-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control .promotor-plus-icon,
+    table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control .promotor-plus-icon,
+    table.dataTable > tbody > tr.parent > td .promotor-plus-icon,
+    table.dataTable > tbody > tr.dt-hasChild > td .promotor-plus-icon,
+    tr.promotor-split-active .promotor-plus-icon {
+        display: inline-flex;
+    }
+
+    table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control,
+    table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control,
+    tr.promotor-split-active .promotor-no-wrap {
+        cursor: pointer;
+    }
+
+    table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before,
+    table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control:before,
+    table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td.dtr-control:before,
+    table.dataTable.dtr-inline.collapsed > tbody > tr.parent > th.dtr-control:before {
+        display: none !important;
+    }
+
+    tr.promotor-detail-row > td {
+        background-color: #f8fafc !important;
+        padding: 12px 16px !important;
+        border-top: 1px solid #e2e8f0 !important;
+    }
+    .promotor-full-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px 18px;
+        font-size: 13px;
+    }
+    .promotor-full-detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .promotor-full-detail-label {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 12px;
+    }
+    .promotor-full-detail-value,
+    .promotor-full-detail-value * {
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        max-height: none !important;
+        resize: none !important;
+    }
+    .promotor-full-detail-value textarea,
+    .promotor-full-detail-value .deskripsi-box {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+    }
+    .dtr-details li,
+    table.dataTable td:nth-child(5) {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal !important;
+        max-height: none !important;
+    }
+    .dtr-details textarea,
+    .dtr-details .deskripsi-box {
+        resize: none !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+</style>
+<script id="promotor-plus-no-script">
+document.addEventListener("DOMContentLoaded", function () {
+    function isCellClippedOrHidden(td, tbl) {
+        var style = window.getComputedStyle(td);
+        if (style.display === "none" || style.visibility === "hidden") return true;
+
+        var rect = td.getBoundingClientRect();
+        if (rect.width <= 12) return true;
+
+        var tblRect = tbl.getBoundingClientRect();
+        if (rect.right > tblRect.right + 2 || rect.left < tblRect.left - 2) return true;
+
+        var scrollParent = td.closest(".dataTables_scrollBody, .table-responsive");
+        if (scrollParent) {
+            var spRect = scrollParent.getBoundingClientRect();
+            if (rect.right > spRect.right + 2 || rect.left < spRect.left - 2) return true;
+        }
+
+        if (td.scrollWidth > td.clientWidth + 2) return true;
+        return false;
+    }
+
+    function buildDetailRow(tr, tbl) {
+        var headers = Array.from(tbl.querySelectorAll("thead th")).map(function (th, idx) {
+            var text = th.textContent.trim();
+            return text || ("Kolom " + (idx + 1));
+        });
+        var cells = Array.from(tr.children).filter(function (el) {
+            return el.tagName === "TD";
+        });
+
+        var items = [];
+        cells.forEach(function (td, idx) {
+            var label = (headers[idx] || "").toLowerCase();
+            if (!label || label === "no" || label === "aksi") return;
+
+            var isDtrHidden = td.classList.contains("dtr-hidden") || td.style.display === "none";
+            var isClipped = isCellClippedOrHidden(td, tbl);
+            if (isDtrHidden || isClipped) {
+                var valHtml = td.innerHTML.trim() || "-";
+                items.push(
+                    '<div class="promotor-full-detail-item">' +
+                        '<span class="promotor-full-detail-label">' + headers[idx] + '</span>' +
+                        '<div class="promotor-full-detail-value">' + valHtml + '</div>' +
+                    '</div>'
+                );
+            }
+        });
+
+        if (items.length === 0) {
+            cells.forEach(function (td, idx) {
+                var label = (headers[idx] || "").toLowerCase();
+                if (!label || label === "no" || label === "aksi") return;
+                items.push(
+                    '<div class="promotor-full-detail-item">' +
+                        '<span class="promotor-full-detail-label">' + headers[idx] + '</span>' +
+                        '<div class="promotor-full-detail-value">' + (td.innerHTML.trim() || "-") + '</div>' +
+                    '</div>'
+                );
+            });
+        }
+
+        var detailTr = document.createElement("tr");
+        detailTr.className = "promotor-detail-row";
+        var detailTd = document.createElement("td");
+        detailTd.colSpan = Math.max(cells.length, 1);
+        detailTd.innerHTML = '<div class="promotor-full-detail-grid">' + items.join("") + '</div>';
+        detailTr.appendChild(detailTd);
+        return detailTr;
+    }
+
+    function syncPromotorPlusState() {
+        document.querySelectorAll("table").forEach(function (tbl) {
+            var headers = Array.from(tbl.querySelectorAll("thead th")).map(function (th) {
+                return th.textContent.trim().toLowerCase();
+            });
+            var noIdx = headers.indexOf("no");
+            if (noIdx === -1) return;
+
+            var hasResponsiveControl = !!tbl.querySelector("tbody tr td.dtr-control, tbody tr th.dtr-control");
+            var isNarrowViewport = window.innerWidth <= 1100;
+
+            Array.from(tbl.querySelectorAll("tbody tr")).forEach(function (tr) {
+                if (tr.classList.contains("child") || tr.classList.contains("dtr-child") || tr.classList.contains("promotor-detail-row")) return;
+                var cells = Array.from(tr.children).filter(function (el) { return el.tagName === "TD"; });
+                var cell = cells[noIdx];
+                if (!cell) return;
+
+                var numText = (cell.querySelector(".promotor-no-text")?.textContent || cell.textContent).trim();
+                if (!/^\d+$/.test(numText)) return;
+
+                if (!cell.querySelector(".promotor-plus-icon")) {
+                    cell.innerHTML = '<span class="promotor-no-wrap" title="Lihat semua kolom yang terpotong"><span class="promotor-plus-icon">+</span><span class="promotor-no-text">' + numText + '</span></span>';
+                }
+
+                var hasAnyClipped = cells.some(function (td, idx) {
+                    var lbl = (headers[idx] || "").toLowerCase();
+                    return lbl !== "no" && lbl !== "aksi" && isCellClippedOrHidden(td, tbl);
+                });
+
+                var isSplitRow = !!tr.querySelector("td.dtr-control, th.dtr-control") || hasAnyClipped || (!hasResponsiveControl && isNarrowViewport);
+                tr.classList.toggle("promotor-split-active", isSplitRow);
+
+                var plus = cell.querySelector(".promotor-plus-icon");
+                var nextRow = tr.nextElementSibling;
+                var isExpanded = !!(nextRow && nextRow.classList.contains("promotor-detail-row"));
+                if (plus) {
+                    plus.textContent = isExpanded ? "−" : "+";
+                    plus.style.backgroundColor = isExpanded ? "#c93b2b" : "#2c6ea5";
+                }
+            });
+        });
+    }
+
+    syncPromotorPlusState();
+    window.addEventListener("resize", syncPromotorPlusState);
+
+    document.addEventListener("click", function (e) {
+        var wrap = e.target.closest(".promotor-no-wrap");
+        if (!wrap) return;
+        var tr = wrap.closest("tr");
+        if (!tr || !tr.classList.contains("promotor-split-active")) return;
+
+        var tbl = tr.closest("table");
+        if (!tbl) return;
+
+        var nextRow = tr.nextElementSibling;
+        if (nextRow && nextRow.classList.contains("promotor-detail-row")) {
+            nextRow.remove();
+        } else {
+            var newDetailRow = buildDetailRow(tr, tbl);
+            tr.parentNode.insertBefore(newDetailRow, tr.nextSibling);
+        }
+
+        syncPromotorPlusState();
+    });
+});
+</script>
+<script id="promotor-dt-col-guard">
+(function () {
+    var origAlert = window.alert;
+    window.alert = function (msg) {
+        if (typeof msg === "string" && msg.indexOf("The selected col is invalid") !== -1) {
+            return;
+        }
+        return origAlert.apply(window, arguments);
+    };
+
+    window.addEventListener("error", function (e) {
+        if (e && e.message && e.message.indexOf("The selected col is invalid") !== -1) {
+            e.preventDefault();
+            return true;
+        }
+    });
+})();
+</script>
 </body>
 </html>

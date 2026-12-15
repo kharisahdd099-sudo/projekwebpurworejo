@@ -34,6 +34,7 @@ class Konten extends Model
         return $this->belongsTo(Subkategori::class, 'subkategori_id', 'id');
     }
 
+    
     public function datapengguna()
     {
         return $this->belongsTo(Pengguna::class, 'pengguna_id', 'id');
