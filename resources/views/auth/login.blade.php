@@ -176,6 +176,11 @@
             transition: all 0.25s ease;
         }
 
+        .form-select {
+            appearance: none;
+            cursor: pointer;
+        }
+
         .form-input::placeholder {
             color: #94a3b8;
             font-weight: 400;
@@ -476,19 +481,28 @@
         <form method="POST" action="{{ route('login.process') }}" id="loginForm">
             @csrf
 
-            <!-- ROLE DIKUNCI KE ADMIN -->
-            <input type="hidden" name="role" value="admin">
+            <!-- JENIS PENGGUNA -->
+            <div class="form-group">
+                <label class="form-label" for="role">JENIS PENGGUNA</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-shield input-icon"></i>
+                    <select name="role" id="role" class="form-input form-select" required>
+                        <option value="admin" {{ old('role', 'admin') === 'admin' ? 'selected' : '' }}>Admin Sistem</option>
+                        <option value="pegawai" {{ old('role') === 'pegawai' ? 'selected' : '' }}>Pegawai</option>
+                    </select>
+                </div>
+            </div>
 
             <!-- USERNAME -->
             <div class="form-group">
-                <label class="form-label">USERNAME ADMIN</label>
+                <label class="form-label">USERNAME</label>
                 <div class="input-wrapper">
                     <i class="fa-regular fa-user input-icon"></i>
                     <input
                         type="text"
                         name="username"
                         class="form-input"
-                        placeholder="Masukkan username admin"
+                        placeholder="Masukkan username"
                         value="{{ old('username') }}"
                         required
                     >

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use App\Models\Konten;
 use App\Models\Kategori;
@@ -12,6 +13,39 @@ use App\Models\Pengguna;
 
 class KontenController extends Controller
 {
+    public function fetchKontendata($id)
+    {
+        $item = DB::table('konten_datas')->where('id', $id)->first();
+
+        if (!$item) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Data tidak ditemukan.',
+            ], 404);
+        }
+
+        try {
+            $response = Http::timeout(10)->get($item->url);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengambil data dari server.',
+            ], 502);
+        }
+
+        if (!$response->successful()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Server sumber mengembalikan status ' . $response->status() . '.',
+            ], 502);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $response->json(),
+        ]);
+    }
+
     public function index()
     {
         $kontens = Konten::with([
@@ -47,9 +81,14 @@ class KontenController extends Controller
         $konten->increment('hit');
 
         $url = trim((string) ($konten->deskripsi ?? ''));
-        $targetUrl = filter_var($url, FILTER_VALIDATE_URL)
-            ? $url
-            : 'http://127.0.0.1:8001/dashboard';
+
+        if (filter_var($url, FILTER_VALIDATE_URL)) {
+            $targetUrl = $url;
+        } elseif (str_starts_with($url, '/')) {
+            $targetUrl = url($url);
+        } else {
+            $targetUrl = route('webpromotor.dashboard');
+        }
 
         return redirect()->away($targetUrl);
     }

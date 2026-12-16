@@ -89,11 +89,10 @@ class LoginController extends Controller
 
         $request->session()->put('role', $roleDatabase);
 
-        // ARAHKAN SESUAI ROLE
+        // ARAHKAN KE HALAMAN TUJUAN ATAU SESUAI ROLE
         if ($roleDatabase === 'admin') {
-
             return redirect()
-                ->route('admin.index')
+                ->intended(route('admin.index'))
                 ->with(
                     'success',
                     'Selamat datang di halaman Admin Sistem.'
@@ -101,7 +100,7 @@ class LoginController extends Controller
         }
 
         return redirect()
-            ->route('dashboard')
+            ->intended(route('dashboard'))
             ->with(
                 'success',
                 'Selamat datang di Dashboard e-Government Purworejo.'

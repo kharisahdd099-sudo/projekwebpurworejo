@@ -18,6 +18,7 @@ return new class extends Migration
 
             $table->integer('urutan')->default(1);
             $table->string('tipe', 50);
+            $table->integer('height')->nullable();
             $table->text('url');
             $table->integer('col')->default(1);
             $table->string('nama');

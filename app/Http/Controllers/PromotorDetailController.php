@@ -13,6 +13,7 @@ class PromotorDetailController extends Controller
         $validated = $request->validate([
             'order' => 'required|integer|min:1',
             'tipe' => 'required|string|max:100',
+            'height' => 'nullable|integer|min:50',
             'url' => 'required|string|max:2000',
             'col' => 'required|integer|min:1|max:12',
             'nama' => 'required|string|max:255',
@@ -23,6 +24,7 @@ class PromotorDetailController extends Controller
         $promotor->details()->create([
             'urutan' => $validated['order'],
             'tipe' => $validated['tipe'],
+            'height' => $validated['height'] ?? null,
             'url' => $validated['url'],
             'col' => $validated['col'],
             'nama' => $validated['nama'],
@@ -42,6 +44,7 @@ class PromotorDetailController extends Controller
         $validated = $request->validate([
             'order' => 'required|integer|min:1',
             'tipe' => 'required|string|max:100',
+            'height' => 'nullable|integer|min:50',
             'url' => 'required|string|max:2000',
             'col' => 'required|integer|min:1|max:12',
             'nama' => 'required|string|max:255',
@@ -52,6 +55,7 @@ class PromotorDetailController extends Controller
         $detail->update([
             'urutan' => $validated['order'],
             'tipe' => $validated['tipe'],
+            'height' => $validated['height'] ?? null,
             'url' => $validated['url'],
             'col' => $validated['col'],
             'nama' => $validated['nama'],

@@ -11,6 +11,19 @@ use App\Http\Controllers\KontenController;
 use App\Http\Controllers\PromotorController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PromotorDetailController;
+use App\Http\Controllers\Webpromotor\BarangJasaController as WebpromotorBarangJasaController;
+use App\Http\Controllers\Webpromotor\DashboardController as WebpromotorDashboardController;
+use App\Http\Controllers\Webpromotor\HargaKomoditasController as WebpromotorHargaKomoditasController;
+use App\Http\Controllers\Webpromotor\JdihnController as WebpromotorJdihnController;
+use App\Http\Controllers\Webpromotor\KepegawaianController as WebpromotorKepegawaianController;
+use App\Http\Controllers\Webpromotor\KependudukanController as WebpromotorKependudukanController;
+use App\Http\Controllers\Webpromotor\KeuanganController as WebpromotorKeuanganController;
+use App\Http\Controllers\Webpromotor\PengaduanController as WebpromotorPengaduanController;
+use App\Http\Controllers\Webpromotor\PerijinanController as WebpromotorPerijinanController;
+use App\Http\Controllers\Webpromotor\PpdbController as WebpromotorPpdbController;
+use App\Http\Controllers\Webpromotor\RealisasiAnggaranController as WebpromotorRealisasiAnggaranController;
+use App\Http\Controllers\Webpromotor\StatistikController as WebpromotorStatistikController;
+use App\Http\Controllers\Webpromotor\SuratElektronikController as WebpromotorSuratElektronikController;
 
 use App\Http\Middleware\AdminOnly;
 
@@ -53,6 +66,10 @@ Route::get('/konten/{konten}/preview', [KontenController::class, 'preview'])
 Route::get('/admin/previewkonten/{id}', [KontenController::class, 'preview'])
     ->whereNumber('id')
     ->name('admin.previewkonten');
+
+Route::get('/kontendata/fetch-api/{id}', [KontenController::class, 'fetchKontendata'])
+    ->whereNumber('id')
+    ->name('kontendata.fetch_api');
 
 
 /*
@@ -212,6 +229,61 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 
 });
+
+
+/*
+|--------------------------------------------------------------------------
+| DASHBOARD PROMOTOR (WEBPROMOTOR)
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/promotor/embed/dashboard', [WebpromotorDashboardController::class, 'index'])
+    ->name('webpromotor.embed.dashboard');
+
+Route::middleware('auth')
+    ->prefix('promotor')
+    ->name('webpromotor.')
+    ->group(function () {
+
+        Route::get('/dashboard', [WebpromotorDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        Route::get('/barang-jasa', [WebpromotorBarangJasaController::class, 'index'])
+            ->name('barang-jasa.index');
+
+        Route::get('/keuangan', [WebpromotorKeuanganController::class, 'index'])
+            ->name('keuangan.index');
+
+        Route::get('/statistik', [WebpromotorStatistikController::class, 'index'])
+            ->name('statistik.index');
+
+        Route::get('/pengaduan', [WebpromotorPengaduanController::class, 'index'])
+            ->name('pengaduan.index');
+
+        Route::get('/perijinan', [WebpromotorPerijinanController::class, 'index'])
+            ->name('perijinan.index');
+
+        Route::get('/surat-elektronik', [WebpromotorSuratElektronikController::class, 'index'])
+            ->name('surat-elektronik.index');
+
+        Route::get('/jdihn', [WebpromotorJdihnController::class, 'index'])
+            ->name('jdihn.index');
+
+        Route::get('/kepegawaian', [WebpromotorKepegawaianController::class, 'index'])
+            ->name('kepegawaian.index');
+
+        Route::get('/kependudukan', [WebpromotorKependudukanController::class, 'index'])
+            ->name('kependudukan.index');
+
+        Route::get('/ppdb', [WebpromotorPpdbController::class, 'index'])
+            ->name('ppdb.index');
+
+        Route::get('/harga-komoditas', [WebpromotorHargaKomoditasController::class, 'index'])
+            ->name('harga-komoditas.index');
+
+        Route::get('/realisasi-anggaran', [WebpromotorRealisasiAnggaranController::class, 'index'])
+            ->name('realisasi-anggaran.index');
+    });
 
 
 /*

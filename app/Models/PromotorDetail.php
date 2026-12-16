@@ -12,6 +12,7 @@ class PromotorDetail extends Model
         'promotor_id',
         'urutan',
         'tipe',
+        'height',
         'url',
         'col',
         'nama',

@@ -606,6 +606,13 @@
                 <span>Promotor</span>
             </a>
 
+            {{-- DASHBOARD PROMOTOR --}}
+            <a href="{{ route('webpromotor.dashboard') }}"
+               class="{{ request()->routeIs('webpromotor.*') ? 'active' : '' }}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard Promotor</span>
+            </a>
+
             {{-- ADMIN --}}
             @if($isAdmin)
                 <a href="{{ route('admin.index') }}"

@@ -139,11 +139,12 @@
                             $namaKategori = optional($item->kategori)->nama_kategori ?? '-';
                             $namaSubkategori = optional($item->subkategori)->nama_subkategori ?? '-';
                             $namaKonten = $item->nama_konten ?? $item->konten ?? '-';
-                            $deskripsiKonten = $item->deskripsi ?? '-';
+                            $deskripsiKonten = trim((string) ($item->deskripsi ?? ''));
                             $statusKonten = $item->status ?? 'Aktif';
-                            $urlPromotor = filter_var(trim((string) $deskripsiKonten), FILTER_VALIDATE_URL)
-                                ? trim((string) $deskripsiKonten)
-                                : 'http://127.0.0.1:8001/dashboard';
+                            $urlPromotor = filter_var($deskripsiKonten, FILTER_VALIDATE_URL)
+                                || str_starts_with($deskripsiKonten, '/')
+                                ? $deskripsiKonten
+                                : route('webpromotor.dashboard');
                         @endphp
 
                         <tr>

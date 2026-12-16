@@ -238,6 +238,17 @@
                 <p>Manajemen publikasi informasi.</p>
             </a>
 
+            {{-- DASHBOARD PROMOTOR --}}
+            <a href="{{ route('webpromotor.dashboard') }}" class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h3>Dashboard Promotor</h3>
+
+                <p>Buka Purworejo Dalam Monitor.</p>
+            </a>
+
         </div>
     </main>
 

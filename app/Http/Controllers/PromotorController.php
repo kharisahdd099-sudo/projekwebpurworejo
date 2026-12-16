@@ -3,11 +3,37 @@
 namespace App\Http\Controllers;
 
 use App\Models\Promotor;
+use App\Models\PromotorDetail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 class PromotorController extends Controller
 {
+    public function fetchApi(PromotorDetail $detail)
+    {
+        try {
+            $response = Http::timeout(10)->get($detail->url);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengambil data dari server.',
+            ], 502);
+        }
+
+        if (!$response->successful()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Server sumber mengembalikan status ' . $response->status() . '.',
+            ], 502);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $response->json(),
+        ]);
+    }
+
     // ==========================================
     // MENAMPILKAN DAFTAR PROMOTOR
     // ==========================================
