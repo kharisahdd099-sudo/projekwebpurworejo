@@ -168,9 +168,9 @@
             position: relative;
             z-index: 3;
             width: 100%;
-            max-width: 1180px;
+            max-width: 1480px;
             margin: 0 auto;
-            padding: 28px 24px 20px;
+            padding: 30px 32px 22px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -181,8 +181,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            margin-bottom: 22px;
+            gap: 24px;
+            margin-bottom: 24px;
             animation: fadeDownIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
@@ -196,14 +196,14 @@
         }
 
         .header-logo-left img {
-            height: 86px;
+            height: 98px;
             width: auto;
             object-fit: contain;
             animation: logoPulseGlow 4.5s ease-in-out infinite;
         }
 
         .header-logo-right img {
-            height: 96px;
+            height: 110px;
             width: auto;
             object-fit: contain;
             animation: logoPulseGlow 4.5s ease-in-out 1.2s infinite;
@@ -216,27 +216,27 @@
 
         .header-title-group h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 28px;
+            font-size: 34px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
             color: #ffffff;
             text-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
-            margin-bottom: 6px;
+            margin-bottom: 7px;
         }
 
         .header-title-group p {
             font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: 1.8px;
+            letter-spacing: 2px;
             color: #e2e8f0;
         }
 
         .title-divider {
             width: 68%;
-            max-width: 520px;
+            max-width: 620px;
             height: 2px;
-            margin: 12px auto 0;
+            margin: 14px auto 0;
             background: linear-gradient(90deg, transparent, #38bdf8, #ffffff, #38bdf8, transparent);
             background-size: 200% auto;
             box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
@@ -247,23 +247,23 @@
         .search-wrapper {
             display: flex;
             justify-content: center;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
             animation: fadeDownIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
         }
 
         .search-box {
             position: relative;
             width: 100%;
-            max-width: 520px;
+            max-width: 600px;
         }
 
         .search-box i {
             position: absolute;
-            left: 18px;
+            left: 20px;
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
-            font-size: 14px;
+            font-size: 15px;
             transition: color 0.25s ease, transform 0.25s ease;
         }
 
@@ -274,13 +274,13 @@
 
         .search-input {
             width: 100%;
-            height: 42px;
+            height: 46px;
             background: rgba(15, 29, 51, 0.62);
             border: 1px solid rgba(56, 189, 248, 0.45);
             border-radius: 999px;
-            padding: 0 20px 0 44px;
+            padding: 0 24px 0 48px;
             color: #ffffff;
-            font-size: 13px;
+            font-size: 14.5px;
             transition: all 0.3s ease;
             box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
         }
@@ -302,7 +302,7 @@
         .apps-panel {
             position: relative;
             overflow: hidden;
-            border-radius: 20px;
+            border-radius: 24px;
             border: 1.5px solid rgba(56, 189, 248, 0.55);
             background: linear-gradient(
                 180deg,
@@ -321,8 +321,8 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 28px 22px;
-            padding: 36px 28px;
+            gap: 30px 24px;
+            padding: 34px;
             position: relative;
             z-index: 1;
         }
@@ -336,10 +336,10 @@
             text-align: center;
             text-decoration: none;
             color: #ffffff;
-            flex: 0 1 calc(20% - 22px);
-            min-width: 165px;
-            max-width: 195px;
-            padding: 12px 8px;
+            flex: 0 1 calc(20% - 24px);
+            min-width: 190px;
+            max-width: 250px;
+            padding: 10px 8px;
             background: transparent;
             border: none;
             box-shadow: none;
@@ -373,12 +373,12 @@
 
         .app-icon-box {
             position: relative;
-            width: 84px;
-            height: 84px;
+            width: 102px;
+            height: 102px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             background: transparent;
             border: none;
             box-shadow: none;
@@ -426,7 +426,7 @@
         }
 
         .app-title {
-            font-size: 11px;
+            font-size: 12.5px;
             font-weight: 700;
             letter-spacing: 0.5px;
             text-transform: uppercase;
@@ -442,9 +442,9 @@
         }
 
         .app-subtitle {
-            font-size: 9.5px;
+            font-size: 10.5px;
             color: #38bdf8;
-            margin-top: 2px;
+            margin-top: 3px;
             font-weight: 600;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
             transition: color 0.25s ease, letter-spacing 0.25s ease;
@@ -472,40 +472,146 @@
             z-index: 3;
             text-align: center;
             padding: 16px 20px 22px;
-            font-size: 12px;
+            font-size: 13px;
             color: #cbd5e1;
             letter-spacing: 0.4px;
         }
 
         /* ================= RESPONSIF ================= */
-        @media (max-width: 991px) {
-            .app-card {
-                flex: 0 1 calc(33.333% - 22px);
+        @media (max-height: 860px) and (min-width: 992px) {
+            .main-container {
+                padding: 14px 24px 10px;
+            }
+            .header-banner {
+                margin-bottom: 14px;
+            }
+            .header-logo-left img {
+                height: 78px;
+            }
+            .header-logo-right img {
+                height: 86px;
             }
             .header-title-group h1 {
-                font-size: 21px;
+                font-size: 29px;
             }
-            .header-logo-left img,
+            .header-title-group p {
+                font-size: 13.5px;
+            }
+            .title-divider {
+                margin-top: 10px;
+            }
+            .search-wrapper {
+                margin-bottom: 16px;
+            }
+            .search-box {
+                max-width: 540px;
+            }
+            .search-input {
+                height: 40px;
+                font-size: 13.5px;
+            }
+            .apps-grid {
+                gap: 16px 20px;
+                padding: 20px 24px;
+            }
+            .app-icon-box {
+                width: 84px;
+                height: 84px;
+                margin-bottom: 8px;
+            }
+            .app-title {
+                font-size: 11.5px;
+            }
+            .app-subtitle {
+                font-size: 10px;
+            }
+            .footer-bar {
+                padding: 8px 20px 12px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .apps-grid {
+                gap: 26px 20px;
+                padding: 28px 24px;
+            }
+            .app-card {
+                flex: 0 1 calc(33.333% - 20px);
+                min-width: 170px;
+            }
+            .app-icon-box {
+                width: 94px;
+                height: 94px;
+            }
+            .header-title-group h1 {
+                font-size: 23px;
+            }
+            .header-title-group p {
+                font-size: 13px;
+            }
+            .header-logo-left img {
+                height: 74px;
+            }
             .header-logo-right img {
-                height: 68px;
+                height: 82px;
             }
         }
 
         @media (max-width: 640px) {
+            .main-container {
+                padding: 20px 16px 16px;
+            }
             .header-banner {
                 flex-direction: column;
                 gap: 12px;
+                margin-bottom: 20px;
             }
-            .header-logo-left img,
+            .header-logo-left img {
+                height: 66px;
+            }
             .header-logo-right img {
-                height: 60px;
+                height: 72px;
             }
             .header-title-group h1 {
                 font-size: 18px;
+                letter-spacing: 1.2px;
+            }
+            .header-title-group p {
+                font-size: 11.5px;
+                letter-spacing: 1.4px;
+            }
+            .search-wrapper {
+                margin-bottom: 24px;
+            }
+            .search-input {
+                height: 42px;
+                font-size: 13px;
+                padding: 0 18px 0 42px;
+            }
+            .search-box i {
+                left: 16px;
+                font-size: 13px;
+            }
+            .apps-grid {
+                gap: 22px 14px;
+                padding: 24px 16px;
             }
             .app-card {
-                flex: 0 1 calc(50% - 16px);
-                min-width: 135px;
+                flex: 0 1 calc(50% - 14px);
+                min-width: 125px;
+                max-width: none;
+                padding: 6px 4px;
+            }
+            .app-icon-box {
+                width: 84px;
+                height: 84px;
+                margin-bottom: 12px;
+            }
+            .app-title {
+                font-size: 11.5px;
+            }
+            .app-subtitle {
+                font-size: 9.5px;
             }
         }
     </style>
